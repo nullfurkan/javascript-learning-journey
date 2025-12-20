@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="/if-elseif-else/restaurant-reservation/style.css"
+    />
+    <script
+      src="/if-elseif-else/restaurant-reservation/restaurant.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <h1>Secure Your Reservation</h1>
+    <div class="container">
+      <span id="warn"></span>
+      <div class="group">
+        <label for="membership">Üye Kartını seçiniz</label>
+        <select name="membership" id="membership" required>
+          <option value="basic">Basic</option>
+          <option value="gold">Gold</option>
+          <option value="platinum">Platinum</option>
+          <option value="vip">VIP</option>
+        </select>
+      </div>
+      <div class="group">
+        <label for="name">Rezervasyon Sahibi</label>
+        <input name="name" id="name" type="text" autocomplete="off" required/>
+      </div>
+      <div class="group">
+        <label for="age">Yaş</label>
+        <input name="age" type="rumber" id="age" autocomplete="off" />
+      </div>
+      <div class="group">
+        <label for="adult">Yetişkin ile Birlikte mi?</label>
+        <select name="adult" id="adult">
+          <option value="false">Hayır</option>     
+          <option value="true">Evet</option>
+        </select>
+      </div>
+      <div class="group">
+        <label for="seatType">Masa Yeri</label>
+        <select name="seatType" id="seatType">
+          <option value="regular">Regular</option>
+          <option value="window">Window</option>
+          <option value="terrace">Terrace</option>
+          <option value="vip-room">VIP-room</option>
+        </select>
+      </div>
+      <div class="group">
+        <label for="weekday">Weekday</label>
+        <select id="weekday">
+          <option value=""></option>
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+      </div>
+      <div class="group">
+        <button id="checkBtn">Rezervasyon Yap</button>
+      </div>
+    </div>
+
+    <div class="data" id="data">
+      <div></div>
+      <div class="group">
+        <div class="accept">
+          <label>Üyelik Kademesi :</label>
+          <span id="out_membership"></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="accept">
+          <label>Rezervasyon Adı :</label>
+          <span id="out_name"></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="accept">
+          <label>Yaş :</label>
+          <span id="out_age"></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="accept">
+          <label>Yetişkin var mı :</label>
+          <span id="out_adult"></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="accept">
+          <label>Masa Yeri :</label>
+          <span id="out_seat"></span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="accept">
+          <label>Gün :</label>
+          <span id="out_weekday"></span>
+        </div>
+      </div>
+      <div class="group" style="border: none;">
+        <button id="tryButton">Yeni<br>Rezervasyon Oluştur</button>
+      </div>
+    </div>
+
+  </body>
+</html>

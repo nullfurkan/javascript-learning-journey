@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="v2-refactor.js" defer></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #04050a;
+        font-family: system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        color: white;
+        font-size: 22px;
+        box-sizing: border-box;
+      }
+      html::-webkit-slider-thumb {
+        width: 1px;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+      }
+      #galaxy {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+            circle at 30% 50%,
+            rgba(80, 0, 120, 0.35),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 70% 40%,
+            rgba(0, 70, 180, 0.35),
+            transparent 60%
+          );
+        filter: blur(120px);
+        animation: slowspin 60s linear infinite;
+        opacity: 0.8;
+      }
+      @keyframes slowspin {
+        0% {
+          transform: rotate(0deg) scale(1.05);
+        }
+        50% {
+          transform: rotate(180deg) scale(1.08);
+        }
+        100% {
+          transform: rotate(360deg) scale(1.05);
+        }
+      }
+      .card {
+        width: 300px;
+        padding: 8px 40px;
+        background: #04050a;
+        box-shadow: -5px 12px 15px rgb(0, 0, 0);
+        display: flex;
+        flex-direction: column;
+        border-radius: 18px;
+        row-gap: 5px;
+        z-index: 2;
+        font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+        color: rgba(255, 255, 255, 0.932);
+        border: 2px solid rgba(255, 255, 255, 0.363);
+      }
+      .card input,
+      .card select,
+      .card button {
+        padding: 5px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0px 2px 5px rgb(255, 255, 255);
+        background: #ffffff9f;
+        border: none;
+      }
+      .card button {
+        margin: 10px 0;
+        cursor: pointer;
+      }
+      #data
+      {
+        font-weight: 600;
+      }
+      .success {
+        color: #1bff00;
+      }
+      .error
+      {
+        color: red;
+      }
+      h2 {
+        margin: 5px 0;
+        color: rgb(0, 162, 255);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="galaxy"></div>
+    <canvas id="c"></canvas>
+    <h1>Sky Drop Tower Check</h1>
+    <div class="card">
+      <h2>Giriş Bilgileri</h2>
+      <div id="data" class=""></div>
+      <label for="vip">VIP?</label>
+      <select id="vip">
+        <option value="false">No</option>
+        <option value="true">Yes</option>
+      </select>
+
+      <label for="age">Age</label>
+      <input id="age" type="number" />
+
+      <label for="height">Height (cm)</label>
+      <input id="height" type="number" />
+
+      <label for="adult">Has Adult?</label>
+      <select id="adult">
+        <option value="false">No</option>
+        <option value="true">Yes</option>
+      </select>
+
+      <label for="weekday">Weekday</label>
+      <select id="weekday">
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+      </select>
+      
+      <button id="checkBtn">Check</button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/project/app.js" defer></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #04050a;
+        font-family: system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        color: white;
+        font-size: 24px;
+      }
+      html::-webkit-slider-thumb {
+        width: 1px;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+      }
+      #galaxy {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+            circle at 30% 50%,
+            rgba(80, 0, 120, 0.35),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 70% 40%,
+            rgba(0, 70, 180, 0.35),
+            transparent 60%
+          );
+        filter: blur(120px);
+        animation: slowspin 60s linear infinite;
+        opacity: 0.8;
+      }
+      @keyframes slowspin {
+        0% {
+          transform: rotate(0deg) scale(1.05);
+        }
+        50% {
+          transform: rotate(180deg) scale(1.08);
+        }
+        100% {
+          transform: rotate(360deg) scale(1.05);
+        }
+      }
+      #preview {
+        display: flex;
+        column-gap: 20px;
+        align-items: flex-start;
+        position: relative;
+        z-index: 2;
+        padding: 10px;
+      }
+      .tek,
+      .cift,
+      .asal,
+      .karekok {
+        width: 200px;
+        flex-shrink: 0;
+      }
+      .sayilar {
+        height: 400px;
+        overflow-y: auto;
+        background: #490c5528;
+        padding: 10px;
+        box-sizing: border-box;
+        border-radius: 6px;
+      }
+      #preview h1 {
+        font-size: 20px;
+        height: 25px;
+      }
+      .sayilar::-webkit-scrollbar {
+        width: 15px;
+      }
+
+      .sayilar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+      }
+
+      .sayilar::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #9b5cff, #0086da);
+        border-radius: 10px;
+        transition: background 0.3s;
+      }
+
+      .sayilar::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #d9a5ff, #6dc7ff);
+      }
+      #limit, #hesapla
+      {
+        z-index: 2;
+        width: 25%;
+        border-radius: 6px;
+        text-align: center;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.815);
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="galaxy"></div>
+    <canvas id="c"></canvas>
+    <input id="limit" type="number"  placeholder="Kaça kadar hesaplayalım?" autocomplete="off" required>
+    <button id="hesapla" onclick="run()">Hesapla</button>
+    <div id="preview">
+      <div class="tek">
+        <h1>Tek Sayılar</h1>
+        <div class="sayilar" id="preview-one"></div>
+        <div id="preview-total"></div>
+      </div>
+
+      <div class="cift">
+        <h1>Çift Sayılar</h1>
+        <div class="sayilar" id="preview-two"></div>
+        <div id="preview-two-total"></div>
+      </div>
+
+      <div class="asal">
+        <h1>Asal Sayılar</h1>
+        <div class="sayilar" id="preview-three"></div>
+        <div id="preview-three-total"></div>
+      </div>
+
+      <div class="karekok">
+        <h1>Asal Karekökü</h1>
+        <div class="sayilar" id="preview-four"></div>
+        <div id="preview-four-total"></div>
+      </div>
+    </div>
+  </body>
+</html>

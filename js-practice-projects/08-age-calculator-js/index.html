@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Yaş Hesaplama</title>
+    <script src="/yas-hesaplama/app.js" defer></script>
+    <style>
+      body {
+        background: rgb(46, 46, 46);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      h1 {
+        font-family: Arial, Helvetica, sans-serif;
+        color: rgb(192, 192, 192);
+      }
+      .box {
+        padding: 20px;
+        height: 200px;
+        background: linear-gradient(0deg, rgb(97, 79, 0), rgb(22, 18, 0));
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        row-gap: 6px;
+        border-radius: 12px;
+      }
+      .box label {
+        color: rgb(255, 223, 180);
+        font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+          sans-serif;
+      }
+      .box input {
+        height: 25px;
+        font-size: 18px;
+        text-align: center;
+        border-radius: 12px;
+        background: rgb(212, 212, 212);
+      }
+      #yearsinfo
+      {
+        font-family: 'Courier New', Courier, monospace;
+        width: 250px;
+        height: 80px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: bold;
+        white-space: pre-line;
+      }
+      /* Buton kısmı */
+      .button {
+        display: inline-block;
+        margin: 0 auto;
+        border-radius: 10px;
+        user-select: none;
+        box-shadow: 0px 3px rgba(128, 128, 128, 1),
+          0px 4px rgba(118, 118, 118, 1), 0px 5px rgba(108, 108, 108, 1),
+          0px 6px rgba(98, 98, 98, 1), 0px 7px rgba(88, 88, 88, 1),
+          0px 8px rgba(78, 78, 78, 1), 0px 14px 6px -1px rgba(128, 128, 128, 1); /* shadow */
+
+        transition: box-shadow 0.1s ease-in-out;
+      }
+
+      .button span {
+        background-color: #e8e8e8;
+
+        background-image: gradient(
+            linear,
+            left bottom,
+            left top,
+            color-stop(50%, rgba(255, 255, 255, 0)),
+            color-stop(50%, rgba(255, 255, 255, 0.3)),
+            color-stop(100%, rgba(255, 255, 255, 0.2))
+          ),
+          gradient(
+            linear,
+            left top,
+            right top,
+            color-stop(0%, rgba(210, 210, 210, 0.3)),
+            color-stop(20%, rgba(210, 210, 210, 0)),
+            color-stop(80%, rgba(210, 210, 210, 0)),
+            color-stop(100%, rgba(210, 210, 210, 0.3))
+          ),
+          gradient(
+            linear,
+            left top,
+            right top,
+            color-stop(0%, rgba(255, 255, 255, 0)),
+            color-stop(20%, rgba(255, 255, 255, 0.5)),
+            color-stop(80%, rgba(255, 255, 255, 0.5)),
+            color-stop(100%, rgba(255, 255, 255, 0))
+          ),
+          gradient(
+            linear,
+            0% 100%,
+            100% 0%,
+            color-stop(0%, rgba(255, 255, 255, 0)),
+            color-stop(40%, rgba(255, 255, 255, 0)),
+            color-stop(40%, #d2d2d1),
+            color-stop(60%, #d2d2d1),
+            color-stop(60%, rgba(255, 255, 255, 0)),
+            color-stop(100%, rgba(255, 255, 255, 0))
+          );
+        box-shadow: 0px -1px #fff, 0px 1px 1px #ffffff;
+        background-size: 100%, 100%, 100%, 4px 4px;
+        border-radius: 10px;
+        transition: transform 0.1s ease-in-out;
+        display: inline-block;
+        padding: 0 10px;
+        color: #3a474d;
+        text-transform: uppercase;
+        font-family: "TradeGothicLTStd-BdCn20", "PT Sans Narrow";
+        font-weight: 700;
+        font-size: 22px;
+        text-shadow: 0px 1px #fff, 0px -1px #262f33;
+      }
+
+      .button span:hover {
+        color: #b69400;
+        text-shadow: 0px -1px #d8b800;
+        cursor: pointer;
+      }
+
+      .button:active {
+        box-shadow: 0px 3px rgba(128, 128, 128, 1),
+          0px 4px rgba(118, 118, 118, 1), 0px 5px rgba(108, 108, 108, 1),
+          0px 6px rgba(98, 98, 98, 1), 0px 7px rgba(88, 88, 88, 1),
+          0px 8px rgba(78, 78, 78, 1), 0px 10px 2px 0px rgba(128, 128, 128, 0.6);
+      }
+
+      .button:active span {
+        transform: translate(0, 5px);
+      }
+    </style>
+    <link
+      href="http://fonts.googleapis.com/css?family=Cabin:400,500,600,bold"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <link
+      href="http://fonts.googleapis.com/css?family=PT+Sans+Narrow:regular,bold"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
+  <body>
+    <h1>Yaş Hesaplama</h1>
+    <div class="area">
+      <div class="box">
+        <label for="years">Doğum Gün/Ay/Yıl Şeklinde Giriniz:</label>
+        <input id="years" type="date" autocomplete="off" />
+        <span id="yearsinfo"></span>
+        <a class="button" id="hesapla">
+          <span>YAŞINI HESAPLA</span>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Daire Boyutu, Yarı Çapı, Alan ve Çevresi</title>
+    <style>
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        flex-direction: column;
+        font-family: sans-serif;
+        background: rgb(32, 32, 32);
+        color: rgba(255, 255, 255, 0.87);
+        user-select: none;
+        text-align: center;
+      }
+
+      #circle {
+        width: 100px;
+        height: 100px;
+        background-color: royalblue;
+        border-radius: 50%;
+        margin-top: 20px;
+        transition: width 0.1s, height 0.1s;
+      }
+
+      span {
+        color: rgb(255, 217, 0);
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .circle-info {
+        margin-top: 20px;
+      }
+
+      input[type="range"] {
+        width: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Daire Görselleştirici (Circle Visualizer)</h1>
+
+    <label for="sizeRange">Daire Çapı : <span id="radius-circle"></span> px</label><br />
+    <input type="range" id="sizeRange" min="50" max="350" value="100" />
+
+    <div id="circle"></div>
+
+    <div class="circle-info">
+      <p>Dairenin yarı çapı: <span id="radiusValue"></span> px</p>
+      <p>Dairenin alanı: <span id="areaValue"></span> px²</p>
+      <p>Dairenin çevresi: <span id="circumferenceValue"></span> px</p>
+    </div>
+
+    <script>
+      const rangeInput = document.getElementById("sizeRange");
+      const circle = document.getElementById("circle");
+      const radiusText = document.getElementById("radiusValue");
+      const radiusCircle = document.getElementById("radius-circle");
+      const areaText = document.getElementById("areaValue");
+      const circumferenceText = document.getElementById("circumferenceValue");
+
+      const PI = Math.PI; // 3.14159...
+
+      function updateCircle() {
+        const size = parseFloat(rangeInput.value); // çap
+        const radius = size / 2; // yarıçap
+        const area = PI * radius * radius; // πr²
+        const circumference = 2 * PI * radius; // 2πr
+
+        circle.style.width = size + "px";
+        circle.style.height = size + "px";
+
+        radiusCircle.textContent = size.toFixed(0);
+        radiusText.textContent = radius.toFixed(1);
+        areaText.textContent = area.toFixed(2);
+        circumferenceText.textContent = circumference.toFixed(2);
+      }
+
+      updateCircle();
+      rangeInput.addEventListener("input", updateCircle);
+    </script>
+  </body>
+</html>
